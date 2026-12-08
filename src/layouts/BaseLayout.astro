@@ -1,0 +1,27 @@
+---
+import { Font } from "astro:assets";
+import imageIcon from "../images/icon.png"
+
+import "../styles/colors.css"
+import "../styles/global.css"
+
+var pageTitle: string = "HachiFridge"
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{pageTitle}</title>
+    <Font cssVariable="--font-google-sans"></Font>
+    
+    <meta name="theme-color" content="#F8B6B7">
+    <meta property="og:title" content="HachiFridge">
+    <meta property="og:description" content="A bunch of nerds who are into a specific game goin' schizo, nothing much really.">
+    <meta property="og:image" content={imageIcon.src}>
+</head>
+<body>
+    <slot/>
+</body>
+</html>

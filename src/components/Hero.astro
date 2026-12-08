@@ -1,0 +1,127 @@
+---
+import iconImage from "../images/icon.png";
+---
+
+<style lang="scss">
+    .hero {
+        padding: 64px;
+
+        .wrapper {
+            margin: 0 auto;
+            width: 100%;
+            max-width: 1600px;
+
+            > main {
+                display: flex;
+                align-items: center;
+
+                > .content {
+                    max-width: 700px;
+
+                    h1 {
+                        font-size: 64px;
+                        font-weight: normal;
+                        margin: 2rem 0;
+                    }
+
+                    p {
+                        font-size: 18px;
+                    }
+                }
+
+                > .img-container {
+                    flex: 1;
+
+                    img {
+                        width: 384px;
+                        height: 384px;
+                        display: block;
+                        margin: 0 auto;
+                    }
+                }
+            }
+
+            .highlight {
+                color: var(--primary);
+                font-weight: 500;
+            }
+
+            .scroll-indicator {
+                margin-top: 4rem;
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                flex-direction: column;
+                color: var(--outline);
+
+                svg {
+                    fill: currentColor;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 960px) {
+        .hero {
+            .wrapper {
+                main {
+                    flex-direction: column;
+
+                    .content {
+                        order: 2;
+                        text-align: center;
+                        
+                        h1 {
+                            font-size: 48px;
+                        }
+                    }
+                    .img-container {
+                        order: 1;
+
+                        img {
+                            width: 192px;
+                            height: 192px;
+                        }
+                    }
+                }
+                .scroll-indicator {
+                    display: none
+                }
+            }
+        }
+    }
+</style>
+
+<div class="hero">
+    <div class="wrapper">
+        <main>
+            <div class="content">
+                <h1>
+                    There's <span class="highlight">almond milk</span> in the
+                    fridge
+                </h1>
+                <p>
+                    We're just a bunch of nerds who are into a specific game
+                    goin' schizo, nothing much really, and I don't know what
+                    else to put here.
+                </p>
+            </div>
+            <div class="img-container">
+                <img src={iconImage.src} alt="Icon" />
+            </div>
+        </main>
+
+        <div class="scroll-indicator">
+            <small>More stuff at the bottom</small>
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                height="24px"
+                width="24px"
+                fill="#e3e3e3"
+            >
+                <path d="M12,19L6,13l1.4-1.4L12,16.18l4.6-4.58L18,13l-6,6Zm0-6L6,7L7.4,5.6L12,10.17L16.6,5.6L18,7l-6,6Z" />
+            </svg>
+        </div>
+    </div>
+</div>
